@@ -15,10 +15,18 @@ export class ChatbotComponent {
   inputText = '';
   messages: { from: 'user' | 'bot'; text: string }[] = [];
 
-  constructor(private chatbotService: ChatbotService) {}
+  constructor(private chatbotService: ChatbotService) {
+    // Default prompt when chatbot opens
+    this.messages.push({ from: 'bot', text: 'Hello! I am your Broken Link Assistant. How can I help you today?' });
+  }
 
   toggle() {
     this.isOpen = !this.isOpen;
+
+    // Optional: show default prompt every time opened
+    if (this.isOpen && this.messages.length === 0) {
+      this.messages.push({ from: 'bot', text: 'Hello! I am your Broken Link Assistant. How can I help you today?' });
+    }
   }
 
   sendMessage() {
@@ -27,7 +35,7 @@ export class ChatbotComponent {
     // Add user message
     this.messages.push({ from: 'user', text: this.inputText });
 
-    // Send correct property name
+    // Call backend
     this.chatbotService.askQuestion({ question: this.inputText }).subscribe(res => {
       this.messages.push({ from: 'bot', text: res.reply });
     });
