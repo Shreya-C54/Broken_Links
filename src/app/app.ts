@@ -16,10 +16,10 @@ import { MatButtonModule } from '@angular/material/button';
     <div class="header-container">
       <h1 class="title">Broken Link Manager</h1>
       <div class="button-group">
-        
         <button mat-raised-button color="accent" routerLink="/add-link">Add Link</button>
         <button mat-raised-button color="primary" routerLink="/links">View Links</button>
-        
+        <button mat-raised-button color="warn" routerLink="/upload-document">Upload Document</button>
+        <button mat-raised-button color="accent" routerLink="/view-documents">View Documents</button>
       </div>
     </div>
 
@@ -48,6 +48,7 @@ import { MatButtonModule } from '@angular/material/button';
       display: flex;
       justify-content: center;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     button {

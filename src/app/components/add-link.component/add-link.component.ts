@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -25,10 +25,9 @@ import { LinkService } from '../../services/link.service';
 })
 export class AddLinkComponent {
   linkForm;
-  types = ['Internal', 'External', 'File'];
+  types = ['Internal', 'External'];
 
   constructor(private fb: FormBuilder, private linkService: LinkService) {
-    // Initialize the reactive form inside constructor
     this.linkForm = this.fb.group({
       url: ['', [Validators.required, Validators.pattern('https?://.+')]],
       type: ['', Validators.required]
@@ -37,22 +36,16 @@ export class AddLinkComponent {
 
   submit() {
     if (this.linkForm.invalid) return;
-
-    // Create payload matching LinkCreateDto type
     const payload = {
       url: this.linkForm.value.url!.trim(),
       type: this.linkForm.value.type!.trim()
     };
-
     this.linkService.addLink(payload).subscribe({
       next: () => {
         alert('Link added successfully!');
         this.linkForm.reset();
       },
-      error: err => {
-        console.error(err);
-        alert('Error adding link');
-      }
+      error: err => console.error(err)
     });
   }
 }
